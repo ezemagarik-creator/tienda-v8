@@ -1,0 +1,14 @@
+SCRIPTS (necesitan Node 18+: https://nodejs.org). Se corren desde la carpeta de la tienda.
+
+1) Imágenes livianas (tarjetas 480 px, ficha y banners 800 px, en WebP)
+   npm i sharp                                   (una sola vez)
+   node scripts/optimizar-imagenes.mjs           (corrélo cada vez que agregues fotos)
+
+2) Precios y stock desde una planilla
+   node scripts/actualizar-precios.mjs plantilla             → crea scripts/precios.csv con los productos sin precio
+   (completá "costo" y, si querés, "margen" y "stock"; guardá como CSV UTF-8)
+   node scripts/actualizar-precios.mjs aplicar --margen 35 --iva 21
+
+3) Páginas para compartir y para Google
+   node scripts/generar-paginas.mjs --url https://tudominio.com.ar
+   (subí también las carpetas p/ y c/, sitemap.xml y robots.txt; completá "url" en TIENDA para que el botón Compartir use esos links)
